@@ -51,7 +51,7 @@
 <!-- ============ ACCUEIL ============ -->
 <section id="accueil" class="ecran actif">
   <div id="survol"><div class="drone"><div class="coque"></div><i class="feu g"></i><i class="feu d"></i><i class="voyant"></i></div></div>
-  <div id="promenade"><div class="k9 renifle"><div class="corps"></div><div class="tete"><div class="oeil"></div></div></div></div>
+  <div id="promenade"><div class="k9"><div class="corps"></div><div class="tete"><div class="oeil"></div></div></div></div>
   <div class="colonne">
     <p class="accroche">Une nuit, trois run.</p>
     <div class="actions">
@@ -525,6 +525,7 @@ function survolDrone() {
 setTimeout(() => { survolDrone(); setInterval(survolDrone, SURVOL_DRONE * 1000); }, 20000);
 function ecran(id) {
   document.body.dataset.ecran = id;
+  if (typeof cameraEnVeille === 'function') cameraEnVeille(id !== 'jeu');
   if (id === 'accueil' || id === 'fin' || id === 'regles') Musique.jouer('intro');
   document.querySelectorAll('.ecran').forEach((e) => e.classList.toggle('actif', e.id === id));
   document.body.classList.toggle('en-jeu', id === 'jeu' || id === 'pause' || id === 'entracte');
@@ -628,7 +629,7 @@ setInterval(() => {
 }, 400);
 function majAlarme(instantane) {
   // Porte 3 : les néons d'alerte pulsent plus vite quand l'alarme monte
-  document.documentElement.style.setProperty('--pouls', [2.6, 2, 1.5, 1, .6, .6][Math.min(5, J ? J.alarme : 0)] + 's');
+  $('#sc-stage').style.setProperty('--pouls', [2.6, 2, 1.5, 1, .6, .6][Math.min(5, J ? J.alarme : 0)] + 's');
   const cible = J ? J.alarme * BLOCS_PAR_POINT : 0;
   const segs = document.querySelectorAll('#segments .seg');
   clearInterval(minuteurBlocs);
@@ -688,7 +689,7 @@ function demarrerCoffre() {
   assurerEtape(); majBoutons();
   Scene.afficher(J.coffre);
   J.planques = false; document.body.classList.remove('planques');
-  document.documentElement.style.setProperty('--garde', 0); tic.lumiere = '0.00'; majDrone(0);
+  tic.lumiere = '0.00'; majDrone(0);
   placerChien(0, true); tic.sec = -1;
   J.garde.etat = 'repos'; J.garde.prochain = J.horloge + hasard(c.attenteMin, c.attenteMax);
   J.chien.etat = 'absent'; J.chien.prochain = J.horloge + hasard(20, 35);
@@ -709,7 +710,7 @@ function demarrerCoffre() {
 }
 
 // Éléments souvent mis à jour (cherchés une seule fois)
-const el = { chrono: $('#chrono'), chien: $('#chien') };
+const el = { chrono: $('#chrono'), chien: $('#chien'), drone: $('#drone') };
 // Le cyber-dog : il entre par le bord gauche de l'app, au niveau du sol, et glisse jusqu'au centre du coffre.
 // Sa position = le temps qui reste : quand son centre arrive au centre du coffre, il aboie (alarme) et repart à droite.
 // p = 0 : caché à gauche ; p = 1 : centré sur le coffre
@@ -789,7 +790,7 @@ function tic(dt) {
   if (g.etat === 'approche') lumiere = Math.pow(Math.min(1, (h - g.debut) / c.approche), 1.6);
   if (g.etat === 'depart') lumiere = g.gainDepart * Math.max(0, (g.finDepart - h) / 4);
   const l = lumiere.toFixed(2);
-  if (l !== tic.lumiere) { tic.lumiere = l; document.documentElement.style.setProperty('--garde', l); }
+  if (l !== tic.lumiere) tic.lumiere = l;
   // Le drone traverse l'écran de droite à gauche en ligne droite, à vitesse constante :
   // u = 0 hors champ à droite, u = 1 au milieu de l'écran (fin de l'approche : il vous voit ou non), u = 2 sorti à gauche
   const dr = J.drone;
@@ -808,7 +809,8 @@ function majDrone(u) {
   const v = u.toFixed(4);
   if (v === tic.droneAff) return;
   tic.droneAff = v;
-  document.documentElement.style.setProperty('--drone', v);
+  // réglé sur le drone lui-même (et pas sur toute la page) : seul le drone est recalculé
+  const d = el.drone; d.style.setProperty('--drone', v); d.classList.toggle('actif', u > 0 && u < 2);
 }
 function flashEcran(classe) { const j = $('#jeu'); j.classList.remove(classe); void j.offsetWidth; j.classList.add(classe); setTimeout(() => j.classList.remove(classe), 900); }
 
@@ -954,7 +956,7 @@ function annulerMenaces() {
   J.garde.etat = 'repos'; J.garde.demiTour = null;
   J.chien.etat = 'absent';
   J.planques = false; document.body.classList.remove('planques');
-  document.documentElement.style.setProperty('--garde', 0); tic.lumiere = '0.00'; majDrone(0);
+  tic.lumiere = '0.00'; majDrone(0);
   placerChien(0, true);
   $('#jeu').classList.remove('flash-garde', 'flash-chien');
 }
@@ -983,10 +985,10 @@ function coffreOuvert() {
     $('#entracte-num').textContent = `Coffre ${suivant + 1} / 3`;
     $('#entracte-titre').textContent = COFFRES[suivant].nom;
     $('#entracte-texte').textContent = `Nouveau plan à écouter. ${suivant === 1 ? 'Attention, un cyber-dog rôde.' : 'Une seule erreur rebloque tout le mécanisme.'}`;
-    $('#entracte').classList.add('visible');
+    $('#entracte').classList.add('visible'); cameraEnVeille(true);
   }, 700);
 }
-$('#btn-suivant').addEventListener('click', () => { $('#entracte').classList.remove('visible'); J.coffre++; J.enPause = false; demarrerCoffre(); });
+$('#btn-suivant').addEventListener('click', () => { $('#entracte').classList.remove('visible'); cameraEnVeille(false); J.coffre++; J.enPause = false; demarrerCoffre(); });
 
 function finPartie(gagne, texte) {
   if (J.fini) return;
@@ -1068,7 +1070,7 @@ async function demarrerCamera() {
   if (flux) { scanActif = true; boucleScan(); return; }
   try {
     try {
-      flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false });
+      flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24, max: 30 } }, audio: false });
     } catch (e) {
       flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
     }
@@ -1124,7 +1126,7 @@ const Quirc = {
 Quirc.charger();
 // Un QR est dans l'image mais pas encore lisible : le cadre de la caméra s'allume en orange (« tiens la carte immobile »)
 let minuteurVu = null;
-function qrVu() { const c = $('.camera-cadre'); c.classList.add('vu'); clearTimeout(minuteurVu); minuteurVu = setTimeout(() => c.classList.remove('vu'), 500); }
+function qrVu() { rafale(); const c = $('.camera-cadre'); c.classList.add('vu'); clearTimeout(minuteurVu); minuteurVu = setTimeout(() => c.classList.remove('vu'), 500); }
 
 // Copie une zone de la vidéo (zone = [x, y, largeur, hauteur] en fraction de l'image) dans une image w × h, en niveaux de gris
 const cvScan = $('#canvas-scan'), cxScan = cvScan.getContext('2d', { willReadFrequently: true });
@@ -1181,24 +1183,33 @@ function analyser(v) {
   return lireZone(v, zone, taille, contraste);
 }
 
-let analyseEnCours = false, etape = 0;
+// Rythme d'analyse adapté pour économiser la batterie :
+//  - au repos : 5 analyses par seconde (une carte présentée est repérée en moins d'un cinquième de seconde) ;
+//  - dès qu'un QR est aperçu ou lu : 12 par seconde pendant 2 secondes, pour le lire vite.
+// Sur Android, le lecteur du téléphone fait l'essentiel ; nos lecteurs ne passent qu'une fois sur trois en renfort.
+const SCAN_REPOS = 200, SCAN_RAFALE = 80, DUREE_RAFALE = 2000;
+let analyseEnCours = false, etape = 0, rafaleJusqua = 0, tour = 0;
+function rafale() { rafaleJusqua = performance.now() + DUREE_RAFALE; }
 async function boucleScan() {
   if (!scanActif) return;
   const v = $('#apercu');
-  const enJeu = J && !J.fini && !J.enPause && !(J.decompte > 0) && !document.hidden;   // en pause : on n'analyse pas (économise la batterie)
+  const enJeu = J && !J.fini && !J.enPause && !(J.decompte > 0) && !document.hidden && document.body.dataset.ecran === 'jeu';
   if (enJeu && v.readyState >= 2 && v.videoWidth && !analyseEnCours) {
     analyseEnCours = true;
     try {
       let data = null;
       if (lecteurNatif) {
-        try { const res = await lecteurNatif.detect(v); if (res.length) data = res[0].rawValue; } catch (e) { lecteurNatif = null; }
+        try { const res = await lecteurNatif.detect(v); if (res.length) { data = res[0].rawValue; rafale(); } } catch (e) { lecteurNatif = null; }
       }
-      if (!data) data = analyser(v);
-      if (data) codeLu(data);
+      tour++;
+      if (!data && (!lecteurNatif || tour % 3 === 0)) data = analyser(v);
+      if (data) { rafale(); codeLu(data); }
     } catch (e) {} finally { analyseEnCours = false; }
   }
-  setTimeout(() => requestAnimationFrame(boucleScan), 50);
+  setTimeout(boucleScan, !enJeu ? 400 : performance.now() < rafaleJusqua ? SCAN_RAFALE : SCAN_REPOS);
 }
+// Hors du jeu (pause, entre deux coffres, fin, app en arrière-plan) : la caméra ne fournit plus d'images
+function cameraEnVeille(veille) { try { if (flux) flux.getVideoTracks().forEach((t) => { t.enabled = !veille; }); } catch (e) {} }
 
 // Garder l'écran allumé pendant la partie
 let verrou = null;
@@ -1210,7 +1221,9 @@ document.addEventListener('visibilitychange', () => {
     if (J && !J.fini && !J.enPause && $('#jeu').classList.contains('actif')) { J.enPause = true; ecran('pause'); }
     Musique.lecteurs.forEach((l) => l.a.pause());
     if (Son.ctx) Son.ctx.suspend().catch(() => {});
+    cameraEnVeille(true);
   } else {
+    cameraEnVeille(document.body.dataset.ecran !== 'jeu' || $('#entracte').classList.contains('visible'));
     if (J && !J.fini) verrouEcran();
     Musique.debloquer();
   }

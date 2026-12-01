@@ -39,7 +39,6 @@
 
   /* --- Calculés par l'app (ne pas toucher) --- */
   --colonne: 29vw;                 /* bord droit du grand écran */
-  --garde: 0;                      /* force de la lampe du vigile, de 0 à 1 */
 }
 
 @font-face { font-family: 'VT323'; src: url('polices/VT323.woff') format('woff'); font-display: swap; }
@@ -122,14 +121,14 @@ button:disabled { opacity: .35; }
   background: repeating-linear-gradient(0deg, rgba(var(--holo), .10) 0 2px, transparent 2px 5px); }
 .sc-holo .balayage { position: absolute; inset: -11%; border-radius: 50%; overflow: hidden; }
 .sc-holo .balayage::before { content: ''; position: absolute; left: 0; right: 0; height: 22%; top: -25%;
-  background: linear-gradient(transparent, rgba(var(--holo), .28), transparent); animation: holo-balaye 3.6s linear infinite; }
+  background: linear-gradient(transparent, rgba(var(--holo), .28), transparent); animation: holo-balaye 3.6s linear infinite; will-change: transform; }
 .sc-holo .picto { position: absolute; left: 23%; top: 23%; width: 54%; height: 54%; background: center / contain no-repeat;
-  opacity: 0; transform: scale(.6); mix-blend-mode: screen;
+  opacity: 0; transform: scale(.6); will-change: transform, opacity;
   filter: brightness(1.25) drop-shadow(0 0 4px rgba(var(--holo), 1)) drop-shadow(0 0 12px rgba(var(--holo), .6));
   transition: opacity .35s steps(4), transform .45s cubic-bezier(.3, 1.5, .5, 1); }
 .sc-holo .picto.actif { opacity: 1; transform: scale(1); animation: holo-flotte 2.8s ease-in-out infinite, holo-tremble 5s steps(1) infinite; }
 @keyframes holo-respire { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
-@keyframes holo-balaye { to { top: 105%; } }
+@keyframes holo-balaye { to { transform: translateY(590%); } }   /* transform : pas de recalcul de mise en page */
 @keyframes holo-flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2%; } }
 @keyframes holo-tremble { 0%, 91%, 95%, 100% { opacity: 1; } 92% { opacity: .45; } 93% { opacity: .9; translate: 1.5% 0; } 94% { opacity: .5; } }
 /* Changement de picto (verrou validé) : l'écran grésille et s'illumine */
@@ -142,23 +141,20 @@ button:disabled { opacity: .35; }
 /* ---------- Ambiance du décor, différente pour chaque porte ---------- */
 .sc-ambiance { position: absolute; inset: 0; pointer-events: none; }
 #sc-camera.avance .sc-ambiance, body.camera .sc-ambiance { display: none; }
-.sc-ambiance .lueur { position: absolute; inset: 0; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen; }
+.sc-ambiance .lueur { position: absolute; inset: 0; }
 /* Porte 1 : une lumière au hasard s'illumine puis redescend (classe .eclat posée par le jeu) */
-.sc-ambiance .lueur > i { position: absolute; opacity: 0; }
-.amb0 .lueur > i { background: rgba(225, 250, 255, 1); }
+.sc-ambiance .lueur > i { position: absolute; opacity: 0; background-size: 1783px 882px; will-change: opacity; }
 .amb0 .lueur > i.eclat { animation: eclat 1.4s ease-in-out; }
 @keyframes eclat { 0%, 100% { opacity: 0; } 30% { opacity: 1; } 55% { opacity: .75; } }
 /* Halos autour des lumières (portes 1 et 2) */
-.halos { position: absolute; inset: 0; mix-blend-mode: screen; }
-.halos > i { position: absolute; opacity: 0; border-radius: 50%; }
+.halos { position: absolute; inset: 0; }
+.halos > i { position: absolute; opacity: 0; border-radius: 50%; will-change: opacity; }
 .amb0 .halos > i { background: radial-gradient(closest-side, rgba(150, 235, 255, .95), rgba(60, 190, 255, .45) 55%, transparent); }
 .amb0 .halos > i.eclat { animation: eclat 1.4s ease-in-out; }
 .amb1 .halos > i { background: radial-gradient(closest-side, rgba(220, 255, 140, .95), rgba(120, 240, 40, .45) 55%, transparent); }
 .amb1 .halos > i.panne { animation: panne-halo 1.5s steps(1); }
 @keyframes panne-halo { 0% { opacity: 0; } 14% { opacity: 1; } 22% { opacity: 0; } 30% { opacity: .9; } 46% { opacity: 0; } 52% { opacity: 1; } 60% { opacity: .5; } 75%, 100% { opacity: 0; } }
 /* Porte 2 : néon défaillant — il s'éteint et se rallume plusieurs fois (calque sombre, sans fusion lumineuse) */
-.amb1 .lueur { mix-blend-mode: normal; }
-.amb1 .lueur > i { background: #0a2a20; }
 .amb1 .lueur > i.panne { animation: panne 1.5s steps(1); }
 @keyframes panne { 0% { opacity: .85; } 8% { opacity: 0; } 14% { opacity: .9; } 22% { opacity: .2; } 30% { opacity: .85; } 46% { opacity: 0; } 52% { opacity: .7; } 60%, 100% { opacity: 0; } }
 /* Porte 2 : vumètre du petit écran en haut à gauche (les barres montent et descendent doucement) */
@@ -167,7 +163,7 @@ button:disabled { opacity: .35; }
   transform-origin: 50% 100%; animation: vumetre 2s ease-in-out infinite; }
 @keyframes vumetre { 0%, 100% { transform: scaleY(.25); } 20% { transform: scaleY(.7); } 40% { transform: scaleY(.45); } 60% { transform: scaleY(1); } 80% { transform: scaleY(.55); } }
 /* Porte 3 : néons d'alerte qui pulsent (vitesse = --pouls, réglée par l'alarme) */
-.amb2 .lueur i.pouls { inset: 0; opacity: 1; background: rgba(255, 225, 150, .9); animation: pouls var(--pouls, 2.6s) ease-in-out infinite; }
+.amb2 .lueur i.pouls { inset: 0; width: auto; height: auto; background: url(img/ambiance/pouls-or.png) 0 0 / 100% 100%; animation: pouls var(--pouls, 2.6s) ease-in-out infinite; }
 @keyframes pouls { 0%, 100% { opacity: 0; } 50% { opacity: .75; } }
 .voyant-or { position: absolute; width: 15px; height: 15px; background: #241c2c; animation: voyant-or 1.6s steps(1) infinite; }
 @keyframes voyant-or { 0% { opacity: 0; } 40% { opacity: .92; } 70% { opacity: 0; } 85% { opacity: .92; } }
@@ -194,7 +190,6 @@ button:disabled { opacity: .35; }
   box-shadow: 0 3px 4px rgba(0,0,0,.5), inset 0 3px 2px rgba(255,255,255,.4), 0 0 18px #63ff4a; }
 
 /* Planqués : la scène s'assombrit */
-body.planques #sc-stage { filter: brightness(.3); transition: filter .4s; }
 
 /* Bande noire du côté de la caméra du téléphone (largeur calculée dans scene.js) */
 .bande-camera { position: fixed; top: 0; bottom: 0; z-index: 90; background: #000; pointer-events: none; }
@@ -402,12 +397,13 @@ body.mode-test .camera-cadre { display: none; }           /* sans scan : pas de 
    --drone : 0 = hors champ à droite, 1 = au milieu de l'écran (il vous voit ou non), 2 = sorti à gauche.
    Un grand halo rouge pulse autour de lui : on le voit arriver par le bord droit avant le drone lui-même. */
 #lampe { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-#drone { position: absolute; top: 3vh; left: 50%; height: 24vh; aspect-ratio: 552 / 309;
+#drone { position: absolute; will-change: transform; top: 3vh; left: 50%; height: 24vh; aspect-ratio: 552 / 309;
   transform: translateX(-50%) translateX(calc((1 - var(--drone)) * (50vw + 140%))); }
 .drone .halo { position: absolute; left: 50%; top: 50%; width: 340%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 50, 40, 1) 0%, rgba(255, 30, 30, .75) 18%, rgba(255, 20, 20, .38) 38%, rgba(255, 10, 10, .12) 55%, transparent 70%);
-  mix-blend-mode: screen; opacity: calc(.8 + var(--garde) * .2); animation: pulse-drone 1s ease-in-out infinite; }
-@keyframes pulse-drone { 0%, 100% { scale: .82; filter: brightness(.75); } 50% { scale: 1.08; filter: brightness(1.25); } }
+  opacity: .85; will-change: transform, opacity; }
+#drone.actif .halo { animation: pulse-drone 1s ease-in-out infinite; }
+@keyframes pulse-drone { 0%, 100% { transform: scale(.82); opacity: .6; } 50% { transform: scale(1.08); opacity: 1; } }
 .drone .coque { position: absolute; inset: 0; background: url(img/drone.webp) center / 100% 100% no-repeat; }
 /* Feux des antennes qui clignotent en rouge, l'un après l'autre */
 .drone .feu { position: absolute; width: 9%; height: 16%; top: 1.5%; border-radius: 50%; background: #ffd0d0; mix-blend-mode: screen; opacity: 0;
@@ -448,14 +444,14 @@ body.mode-test .camera-cadre { display: none; }           /* sans scan : pas de 
 @keyframes bond { to { translate: 0 -3vh; } }
 /* Écran d'accueil : le cyber-dog traverse la pièce de temps en temps (toutes les 30 s), en reniflant */
 #promenade { position: absolute; z-index: 3; left: var(--bande-g, 0px); right: var(--bande-d, 0px); bottom: 1.5vh; height: 40vh; overflow: hidden; pointer-events: none; }
-#promenade .k9 { left: auto; right: 100%; visibility: hidden; }
+#promenade .k9 { left: 0; transform: translateX(-100%); visibility: hidden; }
 /* Accueil : le drone traverse la pièce de droite à gauche toutes les 45 s (sans halo) */
 #survol { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
-#survol .drone { position: absolute; top: 3vh; left: 100%; height: 24vh; aspect-ratio: 552 / 309; visibility: hidden; }
+#survol .drone { position: absolute; top: 3vh; left: 0; height: 24vh; aspect-ratio: 552 / 309; visibility: hidden; transform: translateX(100vw); }
 #survol .drone.passe { visibility: visible; animation: survole 12s linear forwards; }
-@keyframes survole { from { left: 100%; translate: 0 0; } to { left: 0%; translate: -100% 0; } }
+@keyframes survole { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
 #promenade .k9.passe { visibility: visible; animation: traverse 11s linear forwards; }
-@keyframes traverse { from { right: 100%; translate: 0 0; } to { right: 0%; translate: 100% 0; } }
+@keyframes traverse { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 
 /* Annonce du plan au début de chaque coffre */
 #annonce { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
@@ -541,3 +537,16 @@ body.aide-visuelle #test { bottom: calc(max(4px, env(safe-area-inset-bottom)) + 
 #test button { flex: 1 1 15%; padding: 4px 3px; font-size: 15px; border-width: 1px; }
 #test .btn-planque { order: -2; flex: 1 1 30%; background: var(--alarme); border-color: #ffb0a0; color: #fff; padding: 8px; font-size: .8rem; font-weight: 700; }
 #test .btn-action { order: -1; flex: 1 1 20%; background: color-mix(in srgb, var(--ecran) 25%, #000); }
+
+/* =========================================================
+   ÉCONOMIE DE BATTERIE
+   ========================================================= */
+/* Les animations en boucle ne tournent que quand on les voit */
+.drone:not(.actif):not(.passe) *, #promenade .k9:not(.passe) * { animation: none !important; }
+#promenade .k9.passe .tete { animation: flaire .9s ease-in-out infinite; }
+#promenade .k9.passe .oeil { animation: oeil .45s steps(1) infinite; }
+/* Pause, réglages, règles : le décor derrière est figé */
+body[data-ecran="pause"] #sc-stage *, body[data-ecran="regles"] #sc-stage *, body:has(.modale.visible) #sc-stage * { animation-play-state: paused !important; }
+/* Planqués : un voile sombre (au lieu d'un filtre sur toute la scène, recalculé à chaque image) */
+#sc-stage::after { content: ''; position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; transition: opacity .4s; }
+body.planques #sc-stage::after { opacity: .7; }
