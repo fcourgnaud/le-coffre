@@ -5,7 +5,7 @@
    ET la ligne VERSION en haut de sw.js.
    APP_NOTES = ce qui s'affiche dans le bandeau de mise à jour.
    ========================================================= */
-self.APP_VERSION = '3.28.0';
+self.APP_VERSION = '3.29.0';
 self.APP_NOTES = [
-  'App beaucoup moins gourmande en batterie'
+  'Cartes scannées avec l’appareil photo : page d’installation de l’app'
 ];
