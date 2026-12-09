@@ -297,6 +297,13 @@ body[data-ecran="accueil"] #logo { display: block; }
 #regles > * { width: min(680px, 100%); }
 #regles .texte { color: var(--texte-menu); line-height: 1.05; }
 #regles .texte h3 { font-family: var(--police-pixel-titre); color: var(--ecran); font-size: .7rem; margin: 18px 0 6px; text-shadow: 0 0 8px var(--ecran); }
+#regles .texte .accroche { margin: 0; text-align: center; font-family: var(--police-pixel-titre); font-size: .7rem; color: var(--ecran); line-height: 1.8; }
+#regles .texte .accroche span { font-family: var(--police-pixel); font-size: 20px; color: var(--texte-menu); }
+#regles .illu-regle { float: right; width: 130px; margin: 0 0 6px 12px; }
+#regles .illu-regle.holo { width: 90px; }
+#regles .illu-regle.chien { position: relative; display: block; aspect-ratio: 635 / 412; }
+#regles .illu-regle.chien img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#regles .texte h3 { clear: both; }
 #regles .texte b { color: #fff; font-weight: normal; text-shadow: 0 0 6px var(--ecran); }
 #pause { align-items: center; justify-content: center; gap: 12px; }
 #pause button { width: min(320px, 70vw); }

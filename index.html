@@ -131,35 +131,50 @@
 
 <!-- ============ RÈGLES RAPIDES ============ -->
 <section id="regles" class="ecran">
-  <h2>Règles rapides</h2>
+  <h2>Règles</h2>
   <div class="texte">
-    <h3>But</h3>
-    Ouvrir 3 coffres avant l'aube, sans que l'alarme n'atteigne 5.
+    <p class="accroche">Une nuit · trois coffres · zéro mot<br><span>2 à 4 joueurs · 9 à 15 min · coopératif en temps réel</span></p>
+    <h3>But du jeu</h3>
+    Craquer <b>3 coffres avant l'aube</b>. Chaque coffre a <b>4 serrures</b>, ouvertes en lançant le bon <b>programme</b>. Victoire : les 3 coffres ouverts. Défaite : la détection atteint 100 % (5 alertes) ou le chrono arrive à zéro.
     <h3>Les rôles</h3>
-    Un joueur est le <b>Cyberrunner</b>. Tous les autres sont des <b>Deckrunner</b>. Pas de cartes de rôle.
-    <h3>Le plan</h3>
-    Au début de chaque coffre, une lettre s'affiche pendant un compte à rebours de 5 secondes : c'est le plan à utiliser. Seul le Cerveau regarde la carte Plan. Il ne la montre jamais.
-    <h3>Les programmes</h3>
-    16 programmes différents, chacun en 2 exemplaires (32 cartes), mélangés en pioche. Chaque Deckrunner a 6 programmes en main (10 s'il est seul Deckrunner). Le Cyberrunner n'en a pas.
-    <h3>Une serrure</h3>
-    Le téléphone joue le son de la serrure (touchez le coffre pour le réentendre). Le Cyberrunner cherche ce symbole sur le plan : il y trouve <b>2 programmes possibles</b>. Il choisit lequel <b>mimer</b>. Puis les Deckrunner parlent chacun leur tour, dans le sens des aiguilles d'une montre, <b>en commençant par le joueur qui suit celui qui a scanné (et repioché) en dernier</b> (pour la première serrure : le Deckrunner à gauche du Cyberrunner) :<br>
-    • s'il pense avoir le bon programme, il le <b>scanne</b> ;<br>
-    • sinon, il dit « <b>J'ai pas</b> » et c'est au suivant.<br>
-    Bon programme : un voyant s'allume. Mauvais programme : +1 alarme. Si tout le monde a dit « J'ai pas », le Cyberrunner mime l'autre programme du plan. Si personne n'a l'un ni l'autre, chaque Deckrunner glisse une carte sous la pioche, en pioche une, et on refait un tour.
-    <h3>Défausse</h3>
-    Tout programme scanné, bon ou mauvais, est défaussé (l'app refuse une carte déjà utilisée). Celui qui a scanné pioche aussitôt une carte pour revenir à sa main de départ.
-    <h3>Les 3 cartes du milieu</h3>
-    « Planquez-vous ! », l'Os et le Court-circuit sont posés au milieu de la table. <b>Tout le monde</b> peut les scanner, Cyberrunner compris.
-    <h3>Le garde</h3>
-    Quand les pas approchent, scannez « Planquez-vous ! ». Planqués, personne ne peut scanner de programme jusqu'à ce que le garde reparte. Trop tard : +2 alarme. Pour rien (aucun pas) : +1 alarme. Parfois, il fait demi-tour…
-    <h3>Le Cyber-dog (coffres 2 et 3)</h3>
-    Quand il renifle, scannez l'Os avant qu'il aboie, sinon +1 alarme.
+    <b>Le Cyberrunner</b> (un seul joueur) garde les 6 cartes Plan, cachées. Il sait quel programme ouvre chaque serrure, mais il ne peut que le <b>mimer</b>. Il n'a pas de programmes.<br>
+    <b>Les Deckrunners</b> (tous les autres) ont les programmes en main et devinent lequel <b>scanner</b>.
+    <h3>Mise en place</h3>
+    1. Le Cyberrunner prend les 6 cartes Plan, face cachée.<br>
+    2. Mélangez les 32 Programmes : 6 par Deckrunner (10 s'il n'y en a qu'un). Le reste forme la pioche.<br>
+    3. Posez <b>Planquez-vous !</b>, l'<b>Os à moelle</b> et le <b>Court-circuit</b> face visible au milieu : tout le monde peut les scanner.<br>
+    4. Téléphone à l'horizontale au centre, son allumé.
+    <h3>1. Le plan</h3>
+    Au début de chaque coffre, une <b>lettre</b> s'affiche avec un compte à rebours de 5 secondes. Le Cyberrunner regarde la carte Plan de cette lettre, <b>sans la montrer</b>.
+    <h3>2. La serrure parle</h3>
+    Le téléphone joue le <b>son de la serrure</b> et affiche son symbole dans le petit écran à droite de la porte. Touchez le coffre pour le réentendre.
+    <h3>3. Le Cyberrunner mime</h3>
+    Sur son plan, ce son donne <b>2 programmes possibles</b>. Il en choisit un et le mime (galoper pour le Cheval de Troie, éternuer pour le Virus…).
+    <h3>4. Les Deckrunners répondent</h3>
+    Chacun son tour, dans le sens des aiguilles d'une montre, à partir du joueur qui suit le dernier à avoir scanné (au début : à gauche du Cyberrunner) :<br>
+    • il pense avoir le programme : il le <b>scanne</b> ;<br>
+    • sinon, il dit « <b>J'ai pas</b> ».
+    <h3>5. Résultat</h3>
+    <img class="illu-regle holo" src="img/holo5.webp" alt="">
+    <b>Bon programme</b> : un voyant passe au vert et l'hologramme du coffre change. Après 4 serrures, le coffre s'ouvre.<br>
+    <b>Mauvais programme</b> : +1 alerte.<br>
+    Tout programme scanné est <b>défaussé</b> et celui qui l'a scanné <b>repioche</b>. Tout le monde a dit « J'ai pas » : le Cyberrunner mime l'autre programme. Toujours personne : chaque Deckrunner glisse une carte sous la pioche, en pioche une, et on refait un tour.
+    <h3>Exemple</h3>
+    Plan A, son Tic-tac : sur le plan, Tic-tac = Spam ou Miroir proxy. Le Cyberrunner mime une pluie de lettres : Spam. Léa : « J'ai pas ». Tom scanne son Spam : voyant vert ! Tom repioche, et Sam (à sa gauche) commencera à la serrure suivante.
+    <h3>Le drone</h3>
+    <img class="illu-regle" src="img/drone.webp" alt="">
+    Un halo rouge et un bourdonnement arrivent par la droite. Scannez <b>Planquez-vous !</b> avant qu'il atteigne le milieu de l'écran. Trop tard : +2 alertes. Pour rien : +1 alerte. Planqués, personne ne scanne de programme jusqu'à son départ.
+    <h3>Le cyber-dog (coffres 2 et 3)</h3>
+    <span class="illu-regle chien"><img src="img/chien-corps.webp" alt=""><img src="img/chien-tete.webp" alt=""></span>
+    Il entre par la gauche en reniflant. Scannez l'<b>Os à moelle</b> avant qu'il atteigne le centre du coffre, sinon il aboie : +1 alerte.
     <h3>Court-circuit</h3>
-    Une fois par nuit : −1 alarme.
+    Une fois par nuit, n'importe qui : −1 alerte.
     <h3>Coffre 3</h3>
-    Une erreur rebloque tout le mécanisme : on recommence à la serrure 1.
-    <h3>Silence</h3>
-    Les seuls mots autorisés sont « J'ai pas ». Le Cyberrunner mime, il ne montre pas sa carte et ne pointe rien. Pour prévenir d'un danger, on peut taper sur la table.
+    Une seule erreur rebloque tout : on recommence à la serrure 1.
+    <h3>La loi du silence</h3>
+    Seuls mots autorisés : « <b>J'ai pas</b> ». Le Cyberrunner mime sans parler, sans montrer son plan, sans pointer de carte. Pour prévenir d'un danger : tapez sur la table.
+    <h3>Réglages</h3>
+    Durée de la nuit (15 min pour découvrir, 9 min pour les experts), réécoutes limitées, mode sans scan (boutons à l'écran, pour tester).
   </div>
   <button id="btn-retour-regles" style="margin-top:16px">Retour</button>
 </section>
