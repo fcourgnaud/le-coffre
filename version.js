@@ -5,7 +5,7 @@
    ET la ligne VERSION en haut de sw.js.
    APP_NOTES = ce qui s'affiche dans le bandeau de mise à jour.
    ========================================================= */
-self.APP_VERSION = '3.30.0';
+self.APP_VERSION = '3.31.0';
 self.APP_NOTES = [
-  'Nouvel onglet Règles complet et illustré'
+  'Onglet Règles mis en page comme le livret A4'
 ];

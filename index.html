@@ -131,50 +131,151 @@
 
 <!-- ============ RÈGLES RAPIDES ============ -->
 <section id="regles" class="ecran">
-  <h2>Règles</h2>
-  <div class="texte">
-    <p class="accroche">Une nuit · trois coffres · zéro mot<br><span>2 à 4 joueurs · 9 à 15 min · coopératif en temps réel</span></p>
-    <h3>But du jeu</h3>
-    Craquer <b>3 coffres avant l'aube</b>. Chaque coffre a <b>4 serrures</b>, ouvertes en lançant le bon <b>programme</b>. Victoire : les 3 coffres ouverts. Défaite : la détection atteint 100 % (5 alertes) ou le chrono arrive à zéro.
-    <h3>Les rôles</h3>
-    <b>Le Cyberrunner</b> (un seul joueur) garde les 6 cartes Plan, cachées. Il sait quel programme ouvre chaque serrure, mais il ne peut que le <b>mimer</b>. Il n'a pas de programmes.<br>
-    <b>Les Deckrunners</b> (tous les autres) ont les programmes en main et devinent lequel <b>scanner</b>.
-    <h3>Mise en place</h3>
-    1. Le Cyberrunner prend les 6 cartes Plan, face cachée.<br>
-    2. Mélangez les 32 Programmes : 6 par Deckrunner (10 s'il n'y en a qu'un). Le reste forme la pioche.<br>
-    3. Posez <b>Planquez-vous !</b>, l'<b>Os à moelle</b> et le <b>Court-circuit</b> face visible au milieu : tout le monde peut les scanner.<br>
-    4. Téléphone à l'horizontale au centre, son allumé.
-    <h3>1. Le plan</h3>
-    Au début de chaque coffre, une <b>lettre</b> s'affiche avec un compte à rebours de 5 secondes. Le Cyberrunner regarde la carte Plan de cette lettre, <b>sans la montrer</b>.
-    <h3>2. La serrure parle</h3>
-    Le téléphone joue le <b>son de la serrure</b> et affiche son symbole dans le petit écran à droite de la porte. Touchez le coffre pour le réentendre.
-    <h3>3. Le Cyberrunner mime</h3>
-    Sur son plan, ce son donne <b>2 programmes possibles</b>. Il en choisit un et le mime (galoper pour le Cheval de Troie, éternuer pour le Virus…).
-    <h3>4. Les Deckrunners répondent</h3>
-    Chacun son tour, dans le sens des aiguilles d'une montre, à partir du joueur qui suit le dernier à avoir scanné (au début : à gauche du Cyberrunner) :<br>
-    • il pense avoir le programme : il le <b>scanne</b> ;<br>
-    • sinon, il dit « <b>J'ai pas</b> ».
-    <h3>5. Résultat</h3>
-    <img class="illu-regle holo" src="img/holo5.webp" alt="">
-    <b>Bon programme</b> : un voyant passe au vert et l'hologramme du coffre change. Après 4 serrures, le coffre s'ouvre.<br>
-    <b>Mauvais programme</b> : +1 alerte.<br>
-    Tout programme scanné est <b>défaussé</b> et celui qui l'a scanné <b>repioche</b>. Tout le monde a dit « J'ai pas » : le Cyberrunner mime l'autre programme. Toujours personne : chaque Deckrunner glisse une carte sous la pioche, en pioche une, et on refait un tour.
-    <h3>Exemple</h3>
-    Plan A, son Tic-tac : sur le plan, Tic-tac = Spam ou Miroir proxy. Le Cyberrunner mime une pluie de lettres : Spam. Léa : « J'ai pas ». Tom scanne son Spam : voyant vert ! Tom repioche, et Sam (à sa gauche) commencera à la serrure suivante.
-    <h3>Le drone</h3>
-    <img class="illu-regle" src="img/drone.webp" alt="">
-    Un halo rouge et un bourdonnement arrivent par la droite. Scannez <b>Planquez-vous !</b> avant qu'il atteigne le milieu de l'écran. Trop tard : +2 alertes. Pour rien : +1 alerte. Planqués, personne ne scanne de programme jusqu'à son départ.
-    <h3>Le cyber-dog (coffres 2 et 3)</h3>
-    <span class="illu-regle chien"><img src="img/chien-corps.webp" alt=""><img src="img/chien-tete.webp" alt=""></span>
-    Il entre par la gauche en reniflant. Scannez l'<b>Os à moelle</b> avant qu'il atteigne le centre du coffre, sinon il aboie : +1 alerte.
-    <h3>Court-circuit</h3>
-    Une fois par nuit, n'importe qui : −1 alerte.
-    <h3>Coffre 3</h3>
-    Une seule erreur rebloque tout : on recommence à la serrure 1.
-    <h3>La loi du silence</h3>
-    Seuls mots autorisés : « <b>J'ai pas</b> ». Le Cyberrunner mime sans parler, sans montrer son plan, sans pointer de carte. Pour prévenir d'un danger : tapez sur la table.
-    <h3>Réglages</h3>
-    Durée de la nuit (15 min pour découvrir, 9 min pour les experts), réécoutes limitées, mode sans scan (boutons à l'écran, pour tester).
+  <div class="rg">
+    <div class="rg-titre">
+      <img src="img/logo.webp" alt="Break Protocol">
+      <p class="rg-acc">Une nuit · trois coffres · zéro mot</p>
+      <div class="rg-badges"><span>2 à 4 joueurs</span><span>9 à 15 min</span><span>Coopératif en temps réel</span></div>
+    </div>
+
+    <section class="rg-cadre">
+      <h3 class="rg-h">But du jeu</h3>
+      <p>Votre équipe de hackers s'introduit dans une banque pour <b>craquer 3 coffres avant l'aube</b>. Chaque coffre est fermé par <b>4 serrures</b> qu'on ouvre en lançant le bon <b>programme</b>. Chaque faute fait monter la <span class="rg-rouge">détection</span>.</p>
+      <p><span class="rg-vert">Victoire</span> : les 3 coffres ouverts. <span class="rg-rouge">Défaite</span> : détection à 100 % (5 alertes) ou chrono à zéro.</p>
+    </section>
+
+    <section>
+      <h3 class="rg-h">Matériel</h3>
+      <div class="rg-cartes">
+        <figure><img loading="lazy" src="img/regles/cheval.webp" alt=""><figcaption>32 Programmes</figcaption></figure>
+        <figure><img loading="lazy" src="img/regles/planque.webp" alt=""><figcaption>Planquez-vous !</figcaption></figure>
+        <figure><img loading="lazy" src="img/regles/os.webp" alt=""><figcaption>Os à moelle</figcaption></figure>
+        <figure><img loading="lazy" src="img/regles/court.webp" alt=""><figcaption>Court-circuit</figcaption></figure>
+        <figure><img loading="lazy" src="img/regles/plan-a.webp" alt=""><figcaption>6 Plans (A à F)</figcaption></figure>
+      </div>
+      <p>+ ce téléphone, à l'horizontale au centre de la table, <b>son allumé</b>.</p>
+    </section>
+
+    <div class="rg-deux">
+      <section class="rg-cadre">
+        <h3 class="rg-h">Le Cyberrunner</h3>
+        <p>Un seul joueur. Il garde les <b>6 cartes Plan</b>, cachées. Il sait quel programme ouvre chaque serrure… mais il ne peut que le <b>mimer</b>. Il n'a pas de programmes.</p>
+      </section>
+      <section class="rg-cadre">
+        <h3 class="rg-h">Les Deckrunners</h3>
+        <p>Tous les autres. Ils ont les <b>programmes en main</b> et devinent, d'après le mime, lequel <b>scanner</b> devant le téléphone.</p>
+      </section>
+    </div>
+
+    <section class="rg-cadre rg-or">
+      <h3 class="rg-h">Mise en place</h3>
+      <ol>
+        <li>Le <b>Cyberrunner</b> prend les 6 cartes Plan, face cachée.</li>
+        <li>Mélangez les 32 Programmes : <b>6 par Deckrunner</b> (10 s'il n'y en a qu'un). Le reste forme la <b>pioche</b>.</li>
+        <li>Posez <b>Planquez-vous !</b>, l'<b>Os à moelle</b> et le <b>Court-circuit</b> face visible au milieu : <b>tout le monde</b> peut les scanner.</li>
+        <li>Touchez <b>Démarrer le piratage</b>. Dans <b>Réglages</b> : nombre de joueurs et durée de la nuit.</li>
+      </ol>
+    </section>
+
+    <h2 class="rg-grand">Déroulement d'un coffre</h2>
+
+    <section class="rg-cote">
+      <img loading="lazy" class="rg-capture" src="img/regles/annonce.webp" alt="">
+      <div>
+        <h3 class="rg-etape"><i>1</i>Le plan</h3>
+        <p>Au début de chaque coffre, une <b>lettre</b> s'affiche avec un <b>compte à rebours de 5 secondes</b>. Le Cyberrunner regarde la carte Plan de cette lettre, <b>sans la montrer</b>. Pendant ce temps, rien ne se scanne.</p>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="rg-etape"><i>2</i>La serrure parle</h3>
+      <div class="rg-annot">
+        <img loading="lazy" class="rg-capture" src="img/regles/jeu.webp" alt="">
+        <i style="left:16%;top:13%">1</i><i style="left:16%;top:54%">2</i><i style="left:3%;top:64%">3</i>
+        <i style="left:63%;top:40%">4</i><i style="left:87%;top:62%">5</i><i style="left:91%;top:30%">6</i>
+      </div>
+      <div class="rg-leg"><span><b>1</b> Coffre et détection</span><span><b>2</b> Lettre du plan</span><span><b>3</b> Caméra : scannez ici</span><span><b>4</b> Hologramme : change à chaque serrure ouverte</span><span><b>5</b> Voyants des 4 serrures</span><span><b>6</b> Symbole du son</span></div>
+      <p>Le téléphone joue le <b>son de la serrure</b> et affiche son <b>symbole</b> à droite de la porte. Touchez le coffre pour le réentendre. Il existe 6 sons :</p>
+      <div class="rg-symboles">
+        <div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Tic-tac</div><div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Grincement</div><div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Bips</div>
+        <div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Cliquetis</div><div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Bourdon</div><div><svg viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>Craquement</div>
+      </div>
+    </section>
+
+    <div class="rg-deux">
+      <section>
+        <h3 class="rg-etape"><i>3</i>Le Cyberrunner mime</h3>
+        <p>Sur son plan, ce son donne <b>2 programmes possibles</b>. Il en choisit un et le <b>mime</b> : galoper pour le Cheval de Troie, éternuer pour le Virus, pêcher pour l'Hameçonnage…</p>
+        <h3 class="rg-etape"><i>4</i>Les Deckrunners répondent</h3>
+        <p>Chacun son tour, dans le sens des aiguilles d'une montre, à partir du joueur qui suit le dernier à avoir scanné (au début : à gauche du Cyberrunner) :</p>
+        <ul><li>il pense avoir le programme : il le <b>scanne</b> ;</li><li>sinon, il dit « <b>J'ai pas</b> ».</li></ul>
+      </section>
+      <section>
+        <h3 class="rg-etape"><i>5</i>Résultat</h3>
+        <p><span class="rg-vert">Bon programme</span> : un voyant passe au vert et l'hologramme change. Après <b>4 serrures</b>, le coffre s'ouvre.</p>
+        <p><span class="rg-rouge">Mauvais programme</span> : +1 alerte.</p>
+        <div class="rg-jauge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o off"></i><i class="o off"></i><i class="o off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i><i class="r off"></i></div>
+        <p>Tout programme scanné est <b>défaussé</b> ; celui qui l'a scanné <b>repioche</b>.</p>
+        <p>Tout le monde a dit « J'ai pas » : le Cyberrunner mime <b>l'autre</b> programme. Toujours personne : chaque Deckrunner glisse une carte <b>sous</b> la pioche, en pioche une, et on refait un tour.</p>
+      </section>
+    </div>
+
+    <section class="rg-exemple">
+      <div class="rg-cartes rg-centre">
+        <figure><img loading="lazy" src="img/regles/plan-a.webp" alt=""></figure>
+        <figure><img loading="lazy" src="img/regles/spam.webp" alt=""></figure>
+        <figure><img loading="lazy" src="img/regles/miroir.webp" alt=""></figure>
+      </div>
+      <h3 class="rg-h">Exemple</h3>
+      <p>L'app annonce le plan <b>A</b> et joue un <b>Tic-tac</b> (le cercle). Sur le plan A, Tic-tac = <b>Spam</b> ou <b>Miroir proxy</b>. Le Cyberrunner mime une pluie de lettres : Spam. Léa n'a pas de Spam : « J'ai pas ». Tom en a un : il le scanne. Voyant vert ! Tom repioche, et Sam (à sa gauche) commencera à la serrure suivante.</p>
+    </section>
+
+    <h2 class="rg-grand">Les dangers</h2>
+
+    <section class="rg-cadre rg-danger rg-cote">
+      <img loading="lazy" class="rg-capture" src="img/regles/drone.webp" alt="">
+      <div>
+        <h3 class="rg-h">Le drone</h3>
+        <p>Un <b>halo rouge</b> et un bourdonnement arrivent par la droite. Scannez <b>Planquez-vous !</b> avant qu'il atteigne le <b>milieu de l'écran</b>.</p>
+        <ul><li>Trop tard : <span class="rg-rouge">+2 alertes</span>.</li><li>Planqués pour rien : <span class="rg-rouge">+1 alerte</span>.</li><li>Planqués, personne ne scanne de programme jusqu'à son départ.</li></ul>
+      </div>
+    </section>
+
+    <section class="rg-cadre rg-danger rg-cote">
+      <div class="rg-chien"><span class="k9-fixe"><img src="img/chien-corps.webp" alt=""><img src="img/chien-tete.webp" alt=""></span><img loading="lazy" class="rg-carte" src="img/regles/os.webp" alt=""></div>
+      <div>
+        <h3 class="rg-h">Le cyber-dog (coffres 2 et 3)</h3>
+        <p>Il entre par la gauche en reniflant et glisse vers le coffre. Scannez l'<b>Os à moelle</b> avant qu'il atteigne le <b>centre du coffre</b>, sinon il aboie : <span class="rg-rouge">+1 alerte</span>.</p>
+      </div>
+    </section>
+
+    <div class="rg-deux">
+      <section class="rg-cadre">
+        <h3 class="rg-h">Court-circuit</h3>
+        <p><b>Une fois par nuit</b>, n'importe qui peut le scanner : <span class="rg-vert">−1 alerte</span>.</p>
+        <h3 class="rg-h">Coffre 3</h3>
+        <p>Une seule erreur <b>rebloque tout</b> : on recommence à la serrure 1.</p>
+        <h3 class="rg-h">Fin d'un coffre</h3>
+        <p>Les menaces disparaissent dès qu'un coffre s'ouvre. Touchez <b>On y va</b> pour passer au suivant.</p>
+      </section>
+      <section class="rg-cadre rg-or">
+        <h3 class="rg-h">La loi du silence</h3>
+        <p>Seuls mots autorisés : « <b>J'ai pas</b> ».</p>
+        <ul><li>Le Cyberrunner mime sans parler, sans montrer son plan, sans pointer de carte.</li><li>Pour prévenir d'un danger : <b>tapez sur la table</b>.</li></ul>
+        <h3 class="rg-h">Carte déjà utilisée ?</h3>
+        <p>L'app la refuse : elle est déjà à la défausse.</p>
+      </section>
+    </div>
+
+    <section class="rg-cadre">
+      <h3 class="rg-h">Réglages et variantes</h3>
+      <ul>
+        <li><b>Durée de la nuit</b> : 15 min pour découvrir, 9 min pour les experts.</li>
+        <li><b>Réécoutes limitées</b> : 2 par serrure, ensuite chaque réécoute coûte 1 alerte.</li>
+        <li><b>Sans scan</b> : des boutons à l'écran remplacent les cartes (pour tester).</li>
+      </ul>
+    </section>
+    <p class="rg-fin">Bonne nuit… et pas un mot.</p>
   </div>
   <button id="btn-retour-regles" style="margin-top:16px">Retour</button>
 </section>
@@ -622,7 +723,10 @@ try { choisirAide(localStorage.getItem('casse-aide') === '1'); } catch (e) {}
 // Indices visuels (symbole, projecteur du drone, cyber-dog) : toujours affichés
 document.body.classList.add('visuels');
 
-$('#btn-regles').addEventListener('click', () => ecran('regles'));
+$('#btn-regles').addEventListener('click', () => {
+  document.querySelectorAll('#regles .rg-symboles svg').forEach((v, i) => { if (!v.innerHTML) v.innerHTML = RECTS_SYMBOLES[i]; });   // symboles des 6 sons
+  ecran('regles'); $('#regles').scrollTop = 0;
+});
 $('#btn-retour-regles').addEventListener('click', () => ecran('accueil'));
 
 // Boutons du mode sans scan (et raccourcis clavier : 1 à 6, Espace, O, C)
